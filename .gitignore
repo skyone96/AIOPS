@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Frontend
+node_modules/
+dist/
+dist-electron/
+release/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Backend dist in frontend
+frontend/backend_dist/
+
+# PyInstaller 打包产物（二进制内嵌编译后源码，含本机路径，勿入库）
+backend/build/
+backend/dist/
+backend/*.spec
+
+# IDEs
+.idea/
+.vscode/
+.DS_Store
+
+# Secrets
+.env
+*.key
+*.pem
+
+# Local secrets & runtime data (含 token / cookie / 本地数据库，勿入库)
+.duty_config.json
+.ops_order_config.json
+backend/.duty_config.json
+backend/.ops_order_config.json
+backend/.richmail/
+*.db
+backend/aiops.db
+
+# 临时输出
+*.err

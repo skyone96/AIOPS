@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 自定义全局样式 */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body, #root {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  /* 自定义滚动条 */
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #D8D4C6;
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C7C2B0;
+  }
+
+  /* 拖拽区域（标题栏） */
+  .drag-region {
+    -webkit-app-region: drag;
+  }
+
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+
+  /* 选中文字颜色 */
+  ::selection {
+    background: rgba(201, 100, 66, 0.18);
+    color: #2A2823;
+  }
+}
+
+@layer components {
+  /* 玻璃态效果 */
+  .glass {
+    @apply bg-white bg-opacity-70 backdrop-blur-md border border-bg-border;
+  }
+
+  /* 发光效果 */
+  .glow-blue {
+    box-shadow: 0 0 16px rgba(201, 100, 66, 0.22);
+  }
+
+  .glow-green {
+    box-shadow: 0 0 16px rgba(94, 140, 97, 0.22);
+  }
+
+  /* 渐变文字 */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #C96442, #9277B8);
+  }
+
+  /* 消息气泡 */
+  /* 用户气泡：柔和赤陶色卡片，右下角收角更像"发出的话" */
+  .message-user {
+    @apply bg-accent-blue bg-opacity-[0.10] border border-accent-blue border-opacity-[0.18] rounded-2xl rounded-br-md px-4 py-2.5;
+  }
+
+  /* 助手消息：贴合 Claude — 直接在画布上铺陈，无气泡边框 */
+  .message-assistant {
+    @apply bg-transparent rounded-2xl px-1 py-1;
+  }
+
+  /* 工具调用卡片：白底轻卡片 + 悬停描边，替代原来的灰底块 */
+  .tool-card {
+    @apply bg-bg-card border border-bg-border rounded-xl px-3 py-2 font-mono text-xs text-text-secondary
+           shadow-[0_1px_4px_rgba(42,40,35,0.04)] transition-colors hover:border-accent-blue/25;
+  }
+
+  /* 状态指示点 */
+  .status-dot {
+    @apply w-2 h-2 rounded-full inline-block;
+  }
+
+  /* 侧边栏导航项 */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-all duration-200 cursor-pointer;
+  }
+
+  .nav-item.active {
+    @apply bg-bg-hover text-text-primary;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* 打字动画光标 */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.cursor-blink::after {
+  content: '|';
+  display: inline-block;
+  animation: blink 1s step-end infinite;
+  color: #C96442;
+  margin-left: 1px;
+}
+
+/* 加载点动画 */
+@keyframes loadingDots {
+  0%, 80%, 100% { transform: scale(0); opacity: 0.3; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+.loading-dot:nth-child(1) { animation: loadingDots 1.4s ease-in-out infinite; }
+.loading-dot:nth-child(2) { animation: loadingDots 1.4s ease-in-out infinite 0.2s; }
+.loading-dot:nth-child(3) { animation: loadingDots 1.4s ease-in-out infinite 0.4s; }

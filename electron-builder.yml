@@ -1,0 +1,68 @@
+appId: com.aiops.agent
+productName: AIOps智能体
+copyright: Copyright © 2024
+
+directories:
+  buildResources: build
+  output: dist
+
+files:
+  - from: frontend/dist
+    to: .
+    filter:
+      - "**/*"
+  - from: backend_dist
+    to: backend
+    filter:
+      - "**/*"
+
+extraResources:
+  - from: backend_dist
+    to: backend
+    filter:
+      - "**/*"
+
+# Windows 配置
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: build/icon.ico
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: AIOps智能体
+  license: LICENSE
+
+# Linux (Debian / UOS) 配置
+linux:
+  target:
+    - target: deb
+      arch: [x64, arm64]
+    - target: AppImage
+      arch: [x64]
+  icon: build/icons
+  category: Utility
+  synopsis: AIOps 智能运维助手
+  description: 面向运维和值班场景的 AI 智能体，支持邮件、工单、变更和告警处理。
+  maintainer: AIOps Team <ops@company.com>
+
+deb:
+  packageCategory: utils
+  depends:
+    - libnotify4
+    - libxtst6
+    - xdg-utils
+
+# macOS (可选)
+mac:
+  target:
+    - target: dmg
+  icon: build/icon.icns
+  category: public.app-category.productivity
